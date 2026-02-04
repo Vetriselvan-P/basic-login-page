@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProctorIQ | Secure Exam Proctoring</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <img src="logo.png" alt="ProctorIQ logo" />
+          <div>
+            <p class="brand-label">ProctorIQ</p>
+            <p class="brand-tagline">Trusted. Transparent. Tamper-proof.</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#overview">Overview</a>
+          <a href="#monitoring">Monitoring</a>
+          <a href="#audit">Audit Trail</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="primary-btn" id="launchExam">Launch Exam</button>
+      </header>
+
+      <main>
+        <section class="hero" id="overview">
+          <div>
+            <span class="pill">AI + Human Proctoring</span>
+            <h1>Exam integrity that works for students and faculty.</h1>
+            <p>
+              ProctorIQ delivers real-time malpractice detection, secure browser controls,
+              and transparent penalties that keep assessments fair without adding stress.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-btn" id="startNow">Start New Exam</button>
+              <button class="ghost-btn" id="viewDemo">View Demo Timeline</button>
+            </div>
+            <div class="hero-metrics">
+              <div>
+                <h3>98.7%</h3>
+                <p>Incident detection accuracy</p>
+              </div>
+              <div>
+                <h3>&lt;3 sec</h3>
+                <p>Average response time</p>
+              </div>
+              <div>
+                <h3>24/7</h3>
+                <p>Proctor oversight</p>
+              </div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="exam-status">
+              <h2>Live Exam Dashboard</h2>
+              <p>Monitor student activity, risk score, and penalties in one place.</p>
+            </div>
+            <div class="status-grid">
+              <div>
+                <span>Session</span>
+                <strong id="sessionId">Not started</strong>
+              </div>
+              <div>
+                <span>Student</span>
+                <strong id="studentName">—</strong>
+              </div>
+              <div>
+                <span>Risk Score</span>
+                <strong id="riskScore">0</strong>
+              </div>
+              <div>
+                <span>Status</span>
+                <strong id="sessionStatus">Idle</strong>
+              </div>
+            </div>
+            <div class="status-actions">
+              <button class="secondary-btn" id="flagEvent">Report Malpractice</button>
+              <button class="ghost-btn" id="endExam">End Session</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-section" id="monitoring">
+          <div class="card">
+            <h3>Secure Exam Lobby</h3>
+            <form id="sessionForm">
+              <label>
+                Student Name
+                <input type="text" name="studentName" placeholder="Aarav Mehta" required />
+              </label>
+              <label>
+                Exam Name
+                <input type="text" name="examName" placeholder="Data Structures Midterm" required />
+              </label>
+              <label>
+                Proctor Mode
+                <select name="mode">
+                  <option value="ai+human">AI + Human</option>
+                  <option value="ai">AI Only</option>
+                  <option value="human">Human Only</option>
+                </select>
+              </label>
+              <button class="primary-btn" type="submit">Create Session</button>
+            </form>
+            <div class="mini-note">
+              Sessions begin in a locked browser tab, webcam required, and continuous
+              identity checks.
+            </div>
+          </div>
+          <div class="card highlight">
+            <h3>Behavioral Signals</h3>
+            <ul class="signals">
+              <li>
+                <span>Tab switching</span>
+                <strong>+10 risk</strong>
+              </li>
+              <li>
+                <span>Multiple faces detected</span>
+                <strong>+20 risk</strong>
+              </li>
+              <li>
+                <span>Phone detected</span>
+                <strong>+25 risk</strong>
+              </li>
+              <li>
+                <span>Audio anomaly</span>
+                <strong>+8 risk</strong>
+              </li>
+              <li>
+                <span>Browser blur</span>
+                <strong>+5 risk</strong>
+              </li>
+            </ul>
+            <button class="ghost-btn" id="simulateEvent">Simulate Event</button>
+          </div>
+          <div class="card" id="audit">
+            <h3>Penalty Timeline</h3>
+            <div class="timeline" id="timeline">
+              <div class="timeline-empty">
+                No incidents logged yet. Create a session to begin monitoring.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="summary">
+          <div class="summary-card">
+            <h3>Integrity Policy</h3>
+            <p>
+              Each incident adds to a risk score. At 50+ points the student receives
+              an automatic warning. Above 80 points, the session is locked and forwarded
+              to faculty for review.
+            </p>
+            <div class="policy">
+              <div>
+                <h4>Warning</h4>
+                <p>50+ risk points</p>
+              </div>
+              <div>
+                <h4>Lock & Review</h4>
+                <p>80+ risk points</p>
+              </div>
+            </div>
+          </div>
+          <div class="summary-card">
+            <h3>Trusted by Institutions</h3>
+            <div class="logos">
+              <img src="the-tiny-tassel.png" alt="University logo" />
+              <img src="the-tiny-tassel.png" alt="University logo" />
+              <img src="the-tiny-tassel.png" alt="University logo" />
+            </div>
+            <p id="contact">
+              Want a custom workflow? Email
+              <a href="mailto:hello@proctoriq.ai">hello@proctoriq.ai</a>.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal" id="eventModal" aria-hidden="true">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Report Malpractice</h3>
+          <button class="ghost-btn" id="closeModal">Close</button>
+        </div>
+        <form id="eventForm">
+          <label>
+            Event Type
+            <select name="eventType" required>
+              <option value="tab_switch">Tab switching</option>
+              <option value="multiple_faces">Multiple faces detected</option>
+              <option value="phone_detected">Phone detected</option>
+              <option value="audio_anomaly">Audio anomaly</option>
+              <option value="browser_blur">Browser blur</option>
+            </select>
+          </label>
+          <label>
+            Notes
+            <textarea name="notes" rows="4" placeholder="Add any context for reviewers"></textarea>
+          </label>
+          <button class="primary-btn" type="submit">Log Incident</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
